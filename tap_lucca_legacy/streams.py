@@ -518,7 +518,8 @@ class TimeEntriesStream(LuccaLegacyStream):
     }
 
     primary_keys = ("id",)
-    replication_key = None
+    replication_key = "modifiedAt"
+    is_sorted = True
     schema: ClassVar[StreamSchema] = StreamSchema(SCHEMAS_DIR)
 
 class TimesheetsStream(LuccaLegacyStream):
